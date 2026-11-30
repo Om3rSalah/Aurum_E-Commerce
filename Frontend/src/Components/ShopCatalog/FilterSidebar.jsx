@@ -1,6 +1,7 @@
 import React from 'react';
 import { useProductFilterStore } from "../../../Store/useProductFilterStore";
 import { SlidersHorizontal } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 
 export default function FilterSidebar() {
   const { 
@@ -10,6 +11,40 @@ export default function FilterSidebar() {
     selectedColors, toggleColor, 
     clearAllFilters 
   } = useProductFilterStore();
+
+
+
+  const [searchParams, setSearchParams] = useSearchParams();
+
+    const syncUrl = () => {
+      const filters = useProductFilterStore.getState();
+      const params = new URLSearchParams(searchParams);
+
+      // Remove old filter values
+      ['category', 'size', 'color', 'minPrice', 'maxPrice']
+        .forEach(key => params.delete(key));
+
+      // Categories
+      filters.selectedCategories.forEach(category => {
+        params.append('category', category);
+      });
+
+      // Sizes
+      filters.selectedSizes.forEach(size => {
+        params.append('size', size);
+      });
+
+      // Colors
+      filters.selectedColors.forEach(color => {
+        params.append('color', color);
+      });
+
+      // Price
+      params.set('minPrice', filters.priceRange[0]);
+      params.set('maxPrice', filters.priceRange[1]);
+
+      setSearchParams(params);
+    };
 
   const categories = [
     { name: 'Shirts & Tunics', count: 12 },
@@ -37,7 +72,16 @@ export default function FilterSidebar() {
           <SlidersHorizontal size={20} className="text-indigo-700" />
           <h2 className="font-semibold text-gray-900 text-lg">Refine By</h2>
         </div>
-        <button onClick={clearAllFilters} className="text-xs text-gray-600 hover:text-gray-700 cursor-pointer">
+        <button onClick={() => {
+          clearAllFilters();
+
+          const params = new URLSearchParams(searchParams);
+
+          ['category', 'size', 'color', 'minPrice', 'maxPrice']
+            .forEach(key => params.delete(key));
+
+          setSearchParams(params);
+        }} className="text-xs text-gray-600 hover:text-gray-700 cursor-pointer">
           Reset
         </button>
       </div>
@@ -55,7 +99,10 @@ export default function FilterSidebar() {
                 <input
                   type="checkbox"
                   checked={selectedCategories.includes(cat.name)}
-                  onChange={() => toggleCategory(cat.name)}
+                  onChange={() => {
+                    toggleCategory(cat.name);
+                    syncUrl();
+                  }}
                   className="rounded h-4 w-4 border-gray-300 text-indigo-700 accent-indigo-700 focus:ring-indigo-700"
                 />
                 <span className="text-sm">
@@ -79,7 +126,10 @@ export default function FilterSidebar() {
           min="20" 
           max="200" 
           value={priceRange[1]}
-          onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
+          onChange={(e) => {
+            setPriceRange([priceRange[0], Number(e.target.value)]);
+            syncUrl();
+          }}
           className="w-full accent-indigo-700 cursor-pointer"
         />
         <div className="flex justify-between text-xs text-gray-500 font-medium">
@@ -100,7 +150,10 @@ export default function FilterSidebar() {
             return (
               <button
                 key={size}
-                onClick={() => toggleSize(size)}
+                onClick={() => {
+                        toggleSize(size);
+                        syncUrl();
+                      }}
                 className={`py-2 text-xs font-semibold rounded-md border transition-all cursor-pointer ${
                   isSelected 
                     ? 'bg-indigo-700 text-white border-indigo-700' 
@@ -126,7 +179,10 @@ export default function FilterSidebar() {
             return (
               <button
                 key={color.name}
-                onClick={() => toggleColor(color.name)}
+                onClick={() => {
+                        toggleColor(color.name);
+                        syncUrl();
+                      }}
                 className={`w-7 h-7 rounded-full ${color.bg} relative flex items-center justify-center transition-all hover:scale-110 cursor-pointer ${
                   isSelected ? 'ring-2 ring-offset-2 ring-indigo-700' : ''
                 }`}

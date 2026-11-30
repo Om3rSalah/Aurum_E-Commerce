@@ -5,10 +5,15 @@ import { api } from '../lib/axios.js';
 
 export const useProductStore = create(( set , get ) => ({
     products: [],
+    shopCatalogProducts: {
+        data: [],
+        totalProducts: 0,
+    },
     homeAccessories:[],
     product:null,
     isGettingProductDetails: false,
     similarProducts:[],
+
     
 
     getAllProducts: async() =>{
@@ -48,6 +53,15 @@ export const useProductStore = create(( set , get ) => ({
             set({ similarProducts : res.data })
         }catch(err){
             set({ similarProducts : null })       
+        }
+    }, 
+    
+    getProducts: async(queryString) =>{
+        try{
+            const res = await api.get(`/product/getProducts?${queryString}`)
+            set({ shopCatalogProducts: { ...get().shopCatalogProducts, data: res.data.products , totalProducts: res.data.totalProducts  } })
+        }catch(err){
+            set({ shopCatalogProducts : null })       
         }
     }
 }))

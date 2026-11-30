@@ -81,11 +81,11 @@ async function seedNewProducts() {
         { url: 'https://media.mango.com/is/image/punto/37081368-56-001?wid=640', isPrimary: false },
       ],
       variants: [
-        { sku: 'POL-NVY-S', size: 'S', color: 'Navy', colorHex: '#000080', stockQuantity: 12 },
-        { sku: 'POL-NVY-M', size: 'M', color: 'Navy', colorHex: '#000080', stockQuantity: 25 },
-        { sku: 'POL-NVY-L', size: 'L', color: 'Navy', colorHex: '#000080', stockQuantity: 22 },
-        { sku: 'POL-NVY-XL', size: 'XL', color: 'Navy', colorHex: '#000080', stockQuantity: 15 },
-        { sku: 'POL-NVY-XXL', size: 'XXL', color: 'Navy', colorHex: '#000080', stockQuantity: 6 },
+        { sku: 'POL-NVY-S', size: 'S', color: 'Navy', colorHex: '#00032F', stockQuantity: 12 },
+        { sku: 'POL-NVY-M', size: 'M', color: 'Navy', colorHex: '#00032F', stockQuantity: 25 },
+        { sku: 'POL-NVY-L', size: 'L', color: 'Navy', colorHex: '#00032F', stockQuantity: 22 },
+        { sku: 'POL-NVY-XL', size: 'XL', color: 'Navy', colorHex: '#00032F', stockQuantity: 15 },
+        { sku: 'POL-NVY-XXL', size: 'XXL', color: 'Navy', colorHex: '#00032F', stockQuantity: 6 },
       ],
     },
 
