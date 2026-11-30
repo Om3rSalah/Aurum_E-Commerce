@@ -1,9 +1,11 @@
 import React from 'react';
 import { useProductFilterStore } from '../../../Store/useProductFilterStore';
 import { X } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 
 export default function SearchHeader() {
   const { searchQuery, totalItems, selectedCategories, selectedSizes, selectedColors, clearAllFilters, removeFilter } = useProductFilterStore();
+  const [searchParams] = useSearchParams();
 
   const hasFilters = selectedCategories.length > 0 || selectedSizes.length > 0 || selectedColors.length > 0;
 
@@ -16,7 +18,9 @@ export default function SearchHeader() {
             SEARCH QUERY
           </span>
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight pt-1">
-            Search results for <span className="italic font-serif text-[#3525cd]">"{searchQuery}"</span>
+            Search results for{
+              searchParams.get('search')?.length > 0 ? <span className="italic font-serif text-[#3525cd]"> "{searchQuery}" </span> : " none"
+              }
           </h1>
         </div>
         <span className="text-xs font-semibold text-gray-500">{totalItems} items located</span>

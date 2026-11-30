@@ -4,8 +4,39 @@ import FilterSidebar from '../Components/ShopCatalog/FilterSidebar';
 import CatalogHeader from '../Components/ShopCatalog/CatalogHeader';
 import ProductGrid from '../Components/ShopCatalog/ProductGrid';
 import { Link} from 'react-router-dom';
+import { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { useProductFilterStore } from '../../Store/useProductFilterStore';
+import { useProductStore } from '../../Store/useProductStore';
 
 export default function ShopCatalogPage() {
+   const [searchParams] = useSearchParams();
+   const queryString = searchParams.toString();
+   const { getProducts } = useProductStore();
+
+  const setFilters = useProductFilterStore(state => state.setFilters);
+
+    useEffect(() => {
+    getProducts(queryString);
+  }, [queryString]);
+
+
+
+  useEffect(() => {
+    setFilters({
+      searchQuery: searchParams.get('search') || '',
+
+      selectedCategories: searchParams.getAll('category'),
+
+      selectedSizes: searchParams.getAll('size'),
+
+      selectedColors: searchParams.getAll('color'),
+      priceRange: [
+        Number(searchParams.get('minPrice') ?? 20),
+        Number(searchParams.get('maxPrice') ?? 200),
+      ],
+    });
+  }, [searchParams, setFilters]);
   return (
     <div className="bg-gray-50/80 min-h-screen py-6 ">
       <div className="max-w-7xl mx-auto space-y-6 px-4 sm:px-6 lg:px-8 ">

@@ -1,9 +1,26 @@
-import React from 'react';
+import React , { useEffect , useState }from 'react';
 import ProductCard from './ProductCard';
 import { useProductFilterStore } from '../../../Store/useProductFilterStore';
+import { useProductStore } from '../../../Store/useProductStore';
+import { useSearchParams } from 'react-router-dom';
 
 export default function ProductGrid() {
   const { viewMode } = useProductFilterStore();
+  const [searchParams , setSearchParams] = useSearchParams();
+  const { shopCatalogProducts } = useProductStore();
+  const [ currentPage , setCurrentPage ] = useState(Number(searchParams.get('page') || 1));
+  console.log(shopCatalogProducts)
+
+
+
+  const changePage = (page) => {
+    const params = new URLSearchParams(searchParams);
+    setCurrentPage(page);
+    params.set('page', page);
+    setSearchParams(params);
+  }
+
+  
 
   const products = [
     {
@@ -84,7 +101,7 @@ export default function ProductGrid() {
     <div className="space-y-8">
       {/* Products Grid / List */}
       <div className={`grid gap-6 ${viewMode === 'grid' ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'}`}>
-        {products.map((product) => (
+        {shopCatalogProducts.data.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
@@ -97,11 +114,18 @@ export default function ProductGrid() {
 
         {/* Pagination Numbers */}
         <div className="flex items-center gap-1.5 pt-2">
-          <button className="w-9 h-9 rounded-lg bg-[#3525cd] text-white text-xs font-bold flex items-center justify-center">1</button>
-          <button className="w-9 h-9 rounded-lg bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 text-xs font-bold flex items-center justify-center">2</button>
-          <button className="w-9 h-9 rounded-lg bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 text-xs font-bold flex items-center justify-center">3</button>
-          <span className="text-gray-400 px-1">...</span>
-          <button className="w-9 h-9 rounded-lg bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 text-xs font-bold flex items-center justify-center">&gt;</button>
+          
+          {Array.from({ length: Math.ceil( shopCatalogProducts.totalProducts / 6) }).map((_,idx) =>(
+            <button className={`w-9 h-9 rounded-lg border text-xs font-bold flex items-center justify-center ${
+                          currentPage === idx + 1
+                            ? 'bg-[#3525cd] text-white border-[#3525cd]'
+                            : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                        }`}
+            onClick={()=> changePage(idx + 1)}
+            >{ idx + 1 }</button>
+          ))}
+          
+
         </div>
       </div>
     </div>

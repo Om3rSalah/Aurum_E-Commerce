@@ -3,10 +3,10 @@ import { create } from 'zustand';
 export const useProductFilterStore = create((set) => ({
   searchQuery: 'linen shirt',
   totalItems: 18,
-  selectedCategories: ['Linen Tops'],
+  selectedCategories: [],
   priceRange: [20, 150],
   selectedSizes: ['L'],
-  selectedColors: ['Olive', 'Natural'],
+  selectedColors: [],
   sortBy: 'featured',
   viewMode: 'grid', // 'grid' or 'list'
 
@@ -42,6 +42,11 @@ export const useProductFilterStore = create((set) => ({
 
   setSortBy: (sort) => set({ sortBy: sort }),
   setViewMode: (mode) => set({ viewMode: mode }),
+
+  setFilters: (filters) => set((state) => ({
+    ...state,
+    ...filters,
+  })),
 
   clearAllFilters: () => set({
     selectedCategories: [],

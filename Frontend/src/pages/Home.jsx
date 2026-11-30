@@ -6,10 +6,11 @@ import NewArrivals from '../Components/Home/NewArrivals'
 import CompleteTheLook from '../Components/Home/CompleteTheLook'
 import ValuePropsBanner from '../Components/Home/ValuePropsBanner'
 import { useProductStore } from '../../Store/useProductStore'
+import { useProductFilterStore } from '../../Store/useProductFilterStore'
 
 export default function Home() {
   const { products, getAllProducts } = useProductStore();
-  
+
   useEffect(() => {
     window.scrollTo({
       top:0

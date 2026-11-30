@@ -125,3 +125,105 @@ export const getSimilarProducts = async ( req , res ) => {
     console.log(err)
   }
 }
+
+export const getProducts = async (req, res) => {
+  try {
+    const {
+      search,
+      category,
+      size,
+      color,
+      minPrice,
+      maxPrice,
+    } = req.query;
+
+    const page = Math.max(1, Number(req.query.page) || 1);
+
+    // Convert query values to arrays
+    const categories = category
+      ? Array.isArray(category) ? category : [category]
+      : [];
+
+    const sizes = size
+      ? Array.isArray(size) ? size : [size]
+      : [];
+
+    const colors = color
+      ? Array.isArray(color) ? color : [color]
+      : [];
+
+    // Validate price
+    const min = minPrice !== undefined ? Number(minPrice) : undefined;
+    const max = maxPrice !== undefined ? Number(maxPrice) : undefined;
+
+    if (
+      (min !== undefined && !Number.isFinite(min)) ||
+      (max !== undefined && !Number.isFinite(max))
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid price range',
+      });
+    }
+
+    const where = {
+  isArchived: false,
+
+  ...(search && {
+    OR: [
+      { name: { contains: search, mode: 'insensitive' } },
+      { description: { contains: search, mode: 'insensitive' } },
+    ],
+  }),
+
+  ...(categories.length > 0 && {
+    category: {
+      name: { in: categories },
+    },
+  }),
+
+  ...((sizes.length > 0 || colors.length > 0) && {
+    variants: {
+      some: {
+        ...(sizes.length > 0 && { size: { in: sizes } }),
+        ...(colors.length > 0 && { color: { in: colors } }),
+      },
+    },
+  }),
+
+  ...((min !== undefined || max !== undefined) && {
+    basePrice: {
+      ...(min !== undefined && { gte: min }),
+      ...(max !== undefined && { lte: max }),
+    },
+  }),
+};
+
+    const products = await prisma.product.findMany({
+      where: where,
+      skip: (page - 1) * 6, // Assuming 6 products per page
+      take: 6,
+
+      include: {
+        category: true,
+        variants: true,
+        images: true,
+      },
+
+    });
+
+    res.status(200).json({
+      success: true,
+      totalProducts: await prisma.product.count({ where }),
+      products,
+    });
+
+  } catch (error) {
+    console.error('Get Products Error:', error);
+
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch products',
+    });
+  }
+};

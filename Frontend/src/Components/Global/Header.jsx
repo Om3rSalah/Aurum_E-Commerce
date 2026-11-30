@@ -1,4 +1,6 @@
 import React from 'react'
+import { useState } from 'react';
+import { useNavigate , useSearchParams  } from 'react-router-dom';
 import { Link , NavLink } from 'react-router-dom';
 import './Header.css';
 import { Search,  ShoppingBag } from 'lucide-react';
@@ -8,6 +10,23 @@ import { useAuthStore } from '../../../Store/useAuthStore';
 
 export default function Header() {
   const { user } = useAuthStore();
+  
+const [searchParams, setSearchParams] = useSearchParams();
+  const [search, setSearch] = useState('');
+const navigate = useNavigate();
+
+const handleSearch = (e) => {
+  e.preventDefault();
+
+  const params = new URLSearchParams();
+
+  if (search.trim()) {
+    params.set('search', search.trim());
+  }
+
+  navigate(`/shop?${params.toString()}`);
+};
+
   return (
     <div className='sticky w-full top-0 z-50 backdrop-blur-xs bg-gray-50/95 ' >
       {/* sales Header */}
@@ -37,16 +56,22 @@ export default function Header() {
 
           <div className="flex items-center gap-4 sm:gap-6">
             
-            <div className="relative hidden lg:block w-64">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
-                <Search size={18} />
-              </span>
-              <input
-                type="text"
-                placeholder="Search clothing, essentials..."
-                className="w-full pl-9 pr-4 py-2 text-sm bg-indigo-50  focus:border border-indigo-700 outline-0 rounded-full duration-300 focus:bg-white transition-all"
-              />
-            </div>
+            <form
+                onSubmit={handleSearch}
+                className="relative hidden lg:block w-64"
+              >
+                <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+                  <Search size={18} />
+                </span>
+
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search clothing, essentials..."
+                  className="w-full pl-9 pr-4 py-2 text-sm bg-indigo-50 focus:border border-indigo-700 outline-0 rounded-full duration-300 focus:bg-white transition-all"
+                />
+              </form>
 
             {/* Cart */}
             <Link to={'/cart'} className="text-gray-700 cursor-pointer rounded-xl hover:text-indigo-700 transition-colors relative">
