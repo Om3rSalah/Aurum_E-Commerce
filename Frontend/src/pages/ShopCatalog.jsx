@@ -12,13 +12,19 @@ import { useProductStore } from '../../Store/useProductStore';
 export default function ShopCatalogPage() {
    const [searchParams] = useSearchParams();
    const queryString = searchParams.toString();
-   const { getProducts } = useProductStore();
+   const { getProducts , shopCatalogProducts } = useProductStore();
 
   const setFilters = useProductFilterStore(state => state.setFilters);
 
     useEffect(() => {
     getProducts(queryString);
   }, [queryString]);
+
+  useEffect(()=>{
+    window.scrollTo({
+      top:0
+    })
+  },[shopCatalogProducts]);
 
 
 

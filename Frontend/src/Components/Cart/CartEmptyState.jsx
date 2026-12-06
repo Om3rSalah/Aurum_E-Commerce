@@ -13,7 +13,7 @@ export default function CartEmptyState({ onToggleState }) {
       {/* النصوص */}
       <div className="space-y-2">
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
-          Your Bag is Currently Empty
+          Your Cart is Currently Empty
         </h2>
         <p className="text-sm text-gray-500 max-w-md mx-auto leading-relaxed">
           Looks like you haven't added any luxury pieces to your cart yet. Explore our latest arrivals or seasonal drops to curate your wardrobe.

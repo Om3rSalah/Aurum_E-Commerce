@@ -133,16 +133,6 @@ export default function NewArrivals({ products }) {
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
 
-              {/* Hover Quick Add Button Container */}
-              <div className="absolute inset-x-3 bottom-3 z-10 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                <button
-                  onClick={(e) => handleQuickAdd(e, product)}
-                  className="w-full bg-[#3525cd] hover:bg-[#2b1da7] text-white text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer"
-                >
-                  <ShoppingBag size={14} />
-                  <span>Quick Add</span>
-                </button>
-              </div>
             </div>
 
             {/* Product Meta & Pricing Content */}

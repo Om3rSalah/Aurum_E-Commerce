@@ -3,6 +3,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import productRoutes from "./routes/product.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import cartRoutes from './routes/cart.routes.js';
 import "dotenv/config";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -29,6 +30,7 @@ app.use(cookieParser());
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/product", productRoutes);
+app.use("/api/cart", cartRoutes);
 
 // Production: serve Frontend
 if (process.env.NODE_ENV === "production") {

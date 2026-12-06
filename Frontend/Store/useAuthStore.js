@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { api } from '../lib/axios.js';
+import { useCartStore } from './useCartStore.js';
 
 export const useAuthStore = create(( set , get ) => ({
     user:null,
@@ -10,6 +11,7 @@ export const useAuthStore = create(( set , get ) => ({
         try{
             const res = await api.get('/auth/check');
             set({ user: res.data })
+            useCartStore.getState().getCountCartItems();
         }catch(err){
             set({ user: null })
         }finally{

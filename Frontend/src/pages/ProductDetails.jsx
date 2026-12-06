@@ -19,7 +19,7 @@ export default function ProductDetails() {
 
     getProductBySlug(slug);
     getSimilarProducts(slug);
-  }, []);
+  }, [ slug ]);
   
   if(isGettingProductDetails || !product) return <ProductDetailsSkeleton />;
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState , useEffect } from 'react';
 import CartEmptyState from '../Components/Cart/CartEmptyState';
 import CartFreeShippingBar from '../Components/Cart/CartFreeShippingBar';
 import CartItemList from '../Components/Cart/CartItemList';
@@ -6,63 +6,88 @@ import OrderSummary from '../Components/Cart/OrderSummary';
 import RelatedProducts from '../Components/ProductDetails/RelatedProducts';
 import { ArrowLeft, ShieldCheck, RotateCcw, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useCartStore } from '../../Store/useCartStore';
+import { CartPageSkeleton } from '../Components/Cart/CartPageSkeleton';
 
 export default function Cart() {
   // حالة وهمية لتجربة السلة فارغة أو مليئة
   const [isEmpty, setIsEmpty] = useState(false);
 
+  const { getCartItems , cartItems , setCartItems , deleteItem , isGettingItems} = useCartStore();
+
+  useEffect(() => {
+
+     window.scrollTo({
+      top:0,
+      behavior: 'smooth'
+    }); // Scroll to top when the component mounts
+
+
+    getCartItems();
+    
+  },[])
+
+
+
   // داتا المنتجات في السلة
-  const [cartItems, setCartItems] = useState([
-    {
-      id: 1,
-      title: 'Premium Casual Shirt',
-      category: 'TOPS & ESSENTIALS',
-      price: 49.99,
-      oldPrice: 69.99,
-      badge: 'NEW',
-      color: 'Navy Blue',
-      size: 'M',
-      quantity: 1,
-      image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=600&auto=format&fit=crop',
-    },
-    {
-      id: 2,
-      title: 'Denim Jacket',
-      category: 'OUTERWEAR',
-      price: 79.99,
-      oldPrice: null,
-      badge: null,
-      color: 'Vintage Indigo',
-      size: 'L',
-      quantity: 1,
-      image: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?q=80&w=600&auto=format&fit=crop',
-    },
-    {
-      id: 3,
-      title: 'Slim Fit Stretch Jeans',
-      category: 'PANTS & DENIM',
-      price: 59.99,
-      oldPrice: null,
-      badge: null,
-      color: 'Washed Black',
-      size: '32',
-      quantity: 1,
-      image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=600&auto=format&fit=crop',
-    }
-  ]);
+  // const [cartItems, setCartItems] = useState([
+  //   {
+  //     id: 1,
+  //     title: 'Premium Casual Shirt',
+  //     category: 'TOPS & ESSENTIALS',
+  //     price: 49.99,
+  //     oldPrice: 69.99,
+  //     badge: 'NEW',
+  //     color: 'Navy Blue',
+  //     size: 'M',
+  //     quantity: 1,
+  //     image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=600&auto=format&fit=crop',
+  //   },
+  //   {
+  //     id: 2,
+  //     title: 'Denim Jacket',
+  //     category: 'OUTERWEAR',
+  //     price: 79.99,
+  //     oldPrice: null,
+  //     badge: null,
+  //     color: 'Vintage Indigo',
+  //     size: 'L',
+  //     quantity: 1,
+  //     image: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?q=80&w=600&auto=format&fit=crop',
+  //   },
+  //   {
+  //     id: 3,
+  //     title: 'Slim Fit Stretch Jeans',
+  //     category: 'PANTS & DENIM',
+  //     price: 59.99,
+  //     oldPrice: null,
+  //     badge: null,
+  //     color: 'Washed Black',
+  //     size: '32',
+  //     quantity: 1,
+  //     image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=600&auto=format&fit=crop',
+  //   }
+  // ]);
 
   const handleUpdateQuantity = (id, newQty) => {
     if (newQty < 1) return;
     setCartItems(cartItems.map(item => item.id === id ? { ...item, quantity: newQty } : item));
   };
 
-  const handleRemoveItem = (id) => {
-    setCartItems(cartItems.filter(item => item.id !== id));
-    if (cartItems.length <= 1) setIsEmpty(true);
+  const handleRemoveItem = async(id) => {
+      await deleteItem(id);
+    
+      if (cartItems.length < 1) setIsEmpty(true);
+
   };
 
+  if(isGettingItems) return <CartPageSkeleton/>
+
   // حساب المجاميع
-  const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+      const subtotal = cartItems.reduce((total, item) => {
+    return total + Number(item.variant.price) * item.quantity;
+}, 0);
+
   const shipping = subtotal >= 205 ? 0 : 15.01;
   const tax = 15.20;
   const total = subtotal + (shipping === 0 ? 0 : shipping) + tax;
@@ -87,12 +112,6 @@ export default function Cart() {
                     </div>
             
                   </div>
-          <button
-            onClick={() => setIsEmpty(!isEmpty)}
-            className="text-xs font-semibold bg-white border border-gray-200 px-4 py-2 rounded-xl shadow-xs text-gray-600 hover:text-[#3525cd] transition-colors cursor-pointer"
-          >
-            👁️ Preview {isEmpty ? 'Filled Cart State' : 'Empty State'}
-          </button>
         </div>
 
         {/* عرض السلة الفارغة أو المليئة بناءً على الحالة */}
@@ -102,7 +121,7 @@ export default function Cart() {
           <div className="space-y-8">
             
             {/* شريط الشحن التقدمي */}
-            <CartFreeShippingBar />
+            <CartFreeShippingBar subtotal={subtotal} />
 
             {/* تخطيط الصفحة الرئيسي (الجدول وملخص الطلب) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -166,11 +185,7 @@ export default function Cart() {
           </div>
         )}
 
-        {/* قسم المنتجات المقترحة في الأسفل (Complete Your Ensemble) */}
-        <div className="pt-8">
-          <RelatedProducts />
-        </div>
-
+        
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Heart, Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useProductStore } from '../../../Store/useProductStore';
+import { Link } from 'react-router-dom';
 
 export default function RelatedProducts() {
   const { similarProducts } = useProductStore();
@@ -34,7 +35,7 @@ export default function RelatedProducts() {
       {/* Grid الكروت المصغرة */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
         {similarProducts?.map((item) => (
-          <div key={item.id} className="group cursor-pointer p-2 bg-white hover:shadow-sm rounded-xl transition-all space-y-2">
+          <Link to={`/shop/${item.slug}`} key={item.id} className="group cursor-pointer p-2 bg-white hover:shadow-sm rounded-xl transition-all space-y-2">
             
             {/* الصورة الكارت */}
             <div className="relative aspect-[3/4] bg-stone-100 rounded-xl overflow-hidden">
@@ -77,7 +78,7 @@ export default function RelatedProducts() {
               </div>
             </div>
 
-          </div>
+          </Link>
         ))}
       </div>
     </div>
