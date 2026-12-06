@@ -1,8 +1,10 @@
 import React from 'react';
 import { BiSolidCheckShield } from "react-icons/bi";
 import { MdLock } from "react-icons/md";
+import { useCartStore } from '../../../Store/useCartStore';
 
 export default function OrderSummary({ subtotal, shipping, tax, total }) {
+  const { totalItems } = useCartStore();
   return (
     <div className="bg-white rounded-2xl border border-gray-100 p-6  space-y-6">
       <h3 className="font-bold text-gray-900 text-base  pb-3">
@@ -12,7 +14,7 @@ export default function OrderSummary({ subtotal, shipping, tax, total }) {
       {/* تفاصيل الأسعار */}
       <div className="space-y-3 text-sm">
         <div className="flex justify-between text-gray-600">
-          <span>Subtotal (3 items)</span>
+          <span>Subtotal ({totalItems} item{totalItems > 1 ? 's' : ''})</span>
           <span className="font-bold text-gray-900">${subtotal.toFixed(2)}</span>
         </div>
         <div className="flex justify-between text-gray-600">
@@ -52,14 +54,6 @@ export default function OrderSummary({ subtotal, shipping, tax, total }) {
         </div>
       </div>
 
-      {/* علبة هدايا تكميلية */}
-      <div className="border border-indigo-100 bg-indigo-50/30 p-3 rounded-xl flex items-start gap-3">
-        <input type="checkbox" className="mt-0.5 rounded border-gray-300 text-[#3525cd] accent-[#3525cd]" />
-        <div className="text-[11px] leading-tight">
-          <span className="font-bold text-gray-900 block">Complementary Gift Packaging</span>
-          <span className="text-gray-500">Include an FSC-certified embossed AURUM signature box with personalized calligraphy note.</span>
-        </div>
-      </div>
 
     </div>
   );

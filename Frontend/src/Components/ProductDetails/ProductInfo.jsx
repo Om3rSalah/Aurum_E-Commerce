@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
 import { Star, Heart, Truck, RotateCcw, ShieldCheck } from 'lucide-react';
+import { useCartStore } from '../../../Store/useCartStore';
 import { Link } from 'react-router-dom';
 
 export default function ProductInfo({ product }) {
+  const { addToCart } = useCartStore();
   const [selectedColor, setSelectedColor] = useState(product.variants[0].color);
   const [selectedSize, setSelectedSize] = useState(product.variants[0].size);
   const [quantity, setQuantity] = useState(1);
 
-  const handleAddToCart = () => {
-    console.log('Added to cart:', { ...product, selectedColor, selectedSize, quantity });
+  const handleAddToCart = (id) => {
+    addToCart({ 
+      productId: id , color: selectedColor, size: selectedSize, quantity:quantity 
+    })
   };
 
   return (
@@ -119,7 +123,7 @@ export default function ProductInfo({ product }) {
 
           {/* Add to Cart Button */}
           <button
-            onClick={handleAddToCart}
+            onClick={ ()=>handleAddToCart(product.id)}
             className="flex-1 bg-[#3525cd] hover:bg-[#2a1cb2] text-white text-sm font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-md shadow-indigo-100 cursor-pointer"
           >
             <span>Add to Cart</span>

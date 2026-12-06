@@ -6,12 +6,18 @@ import './Header.css';
 import { Search,  ShoppingBag } from 'lucide-react';
 import { FaRegUser } from "react-icons/fa";
 import { useAuthStore } from '../../../Store/useAuthStore';
+import { useCartStore } from '../../../Store/useCartStore';
 
 
 export default function Header() {
-  const { user } = useAuthStore();
-  
-const [searchParams, setSearchParams] = useSearchParams();
+  const { user  } = useAuthStore();
+  const { totalItems , getCountCartItems , addToCart , cartItems } = useCartStore();
+
+  React.useEffect(() => {
+    getCountCartItems();
+  }, [addToCart , cartItems]);
+
+  const [searchParams, setSearchParams] = useSearchParams();
   const [search, setSearch] = useState('');
 const navigate = useNavigate();
 
@@ -77,7 +83,7 @@ const handleSearch = (e) => {
             <Link to={'/cart'} className="text-gray-700 cursor-pointer rounded-xl hover:text-indigo-700 transition-colors relative">
               <ShoppingBag size={20} />
               <span className="absolute -top-1.5 -right-2 bg-indigo-700 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
-                3
+                {totalItems}
               </span>
             </Link>
 

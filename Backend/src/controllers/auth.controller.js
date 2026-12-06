@@ -38,6 +38,7 @@ export const signup = async ( req , res ) => {
         // Make incrypting the password 
         const salt = await bcrypt.genSalt(10);
         const hashPassword = await bcrypt.hash(password,salt);
+        
 
         // creating the new user
         const newUser = await prisma.user.create({
@@ -50,6 +51,13 @@ export const signup = async ( req , res ) => {
             }
         })
         generateToken(newUser.id , res);
+
+        // Create use cart 
+        await prisma.cart.create({
+            data:{
+                userId:newUser.id,
+            }
+        })
 
 
         return res.status(201).json( {

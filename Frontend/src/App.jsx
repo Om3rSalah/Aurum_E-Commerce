@@ -10,17 +10,23 @@ import Cart from './pages/Cart';
 import CheckoutPage from './pages/CheckoutPage';
 import { useAuthStore } from '../Store/useAuthStore';
 import { useEffect } from 'react';
+import { Toaster } from 'react-hot-toast';
+import { GlobalLoading } from './Components/Global/GlobalLoading';
 
 
 function App() {
-    const { user ,  authCheck } = useAuthStore();
+    const { user ,  authCheck , isCheckingAuth } = useAuthStore();
 
     useEffect(()=>{
         authCheck();
     },[authCheck]);
-  
+  if( isCheckingAuth ) return <GlobalLoading/>
   return (
     <Router>
+           <Toaster
+  position="top-center"
+  reverseOrder={false}
+/>
       <Routes>
         <Route element={<HeaderAndFooter/>}>
           <Route path="/" element={<Home/>}/>

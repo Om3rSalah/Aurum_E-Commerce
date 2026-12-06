@@ -1,6 +1,7 @@
 import React from 'react';
 import { Trash2 } from 'lucide-react';
 
+
 export default function CartItemList({ items, onUpdateQuantity, onRemoveItem }) {
   return (
     <div className="bg-white rounded-2xl border border-gray-100  overflow-hidden">
@@ -21,7 +22,7 @@ export default function CartItemList({ items, onUpdateQuantity, onRemoveItem }) 
             {/* تفاصيل المنتج والصورة */}
             <div className="col-span-6 flex items-center gap-4">
               <div className="w-20 h-24 bg-stone-100 rounded-xl overflow-hidden shrink-0 relative">
-                <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                <img src={item.variant.product.images[0]?.imageUrl} alt={item.title} className="w-full h-full object-cover" />
                 {item.badge && (
                   <span className="absolute top-1.5 left-1.5 bg-[#3525cd] text-white text-[8px] font-bold uppercase px-1.5 py-0.5 rounded">
                     {item.badge}
@@ -30,20 +31,20 @@ export default function CartItemList({ items, onUpdateQuantity, onRemoveItem }) 
               </div>
               <div className="space-y-1">
                 <span className="text-[11px] font-semibold uppercase  text-gray-600">
-                  {item.category}
+                  {item.variant.product.category.name}
                 </span>
-                <h3 className="text-xl font-semibold tracking-tight text-gray-900">{item.title}</h3>
+                <h3 className="text-xl font-semibold tracking-tight text-gray-900">{item.variant.product.name}</h3>
                 <div className="flex items-center gap-3 text-[11px] text-gray-500">
-                  <span>Color: <strong className="text-gray-700">{item.color}</strong></span>
+                  <span>Color: <strong className="text-gray-700">{item.variant.color}</strong></span>
                   <span>•</span>
-                  <span>Size: <strong className="text-gray-700">{item.size}</strong></span>
+                  <span>Size: <strong className="text-gray-700">{item.variant.size}</strong></span>
                 </div>
               </div>
             </div>
 
             {/* سعر الوحدة */}
             <div className="col-span-2 text-center text-base font-semibold text-gray-900">
-              ${item.price}
+              ${Number(item.variant.price).toFixed(2)}
               {item.oldPrice && <span className="block text-[10px] text-gray-400 line-through">${item.oldPrice}</span>}
             </div>
 
@@ -68,7 +69,7 @@ export default function CartItemList({ items, onUpdateQuantity, onRemoveItem }) 
 
             {/* المجموع الفرعي وحذف المنتج */}
             <div className="col-span-2 flex items-center justify-end gap-4">
-              <span className="text-sm font-bold text-gray-900">${(item.price * item.quantity).toFixed(2)}</span>
+              <span className="text-sm font-bold text-gray-900">${(item.variant.price * item.quantity).toFixed(2)}</span>
               <button 
                 onClick={() => onRemoveItem(item.id)}
                 className="text-gray-400 hover:text-red-500 transition-colors p-1 cursor-pointer"

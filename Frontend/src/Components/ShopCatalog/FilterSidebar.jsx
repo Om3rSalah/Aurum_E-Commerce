@@ -42,6 +42,7 @@ export default function FilterSidebar() {
       // Price
       params.set('minPrice', filters.priceRange[0]);
       params.set('maxPrice', filters.priceRange[1]);
+      params.set('page', 1);
 
       setSearchParams(params);
     };

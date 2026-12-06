@@ -5,6 +5,7 @@ import { BiSolidCheckShield } from "react-icons/bi";
 import { MdLock } from "react-icons/md";
 import { FaShield } from "react-icons/fa6";
 import { useAuthStore } from '../../Store/useAuthStore';
+import { useEffect } from 'react';
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
@@ -14,6 +15,12 @@ export default function Login() {
     password: '',
     keepMeSignedIn: true,
   });
+
+  useEffect(()=>{
+    window.scrollTo({
+      top:0
+    })
+  },[])
 
 
   const handleSubmit = (e) => {
@@ -219,7 +226,7 @@ export default function Login() {
             <div className="space-y-4 pt-2 text-center">
               <p className="text-xs text-gray-500">
                 Don't have an account yet?{' '}
-                <Link to="/signup" className="text-[#3525cd] font-bold hover:underline">
+                <Link to="/create-account" className="text-[#3525cd] font-bold hover:underline">
                   Create an account
                 </Link>
               </p>

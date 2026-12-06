@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
 import { Star, Heart, ShoppingBag, Plus, Minus, Truck, RotateCcw, ShieldCheck } from 'lucide-react';
-
+import { useCartStore } from '../../../Store/useCartStore';
 
 export default function ProductSection({ product }) {
 
-  // Product Images Array
-  const images = [
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuDaBNp7P9OxHvq6wIALGzK5Fc04ZOSXJt6dZZqNWcUl2d8bfHB52NHauZEb4raehVjN39SntWDc1PfP1y44glSrUN7IhmKdFY2LN0aQi2aUIq4slDbIZYuFKxHP4FdN2tXUHifGX90B2bDDPwXxWqg1zJikbe2SHLfOM-Wz58n17dSOZWnFXbIxb5vOzqc-YtnuZ7atSj00tUgyNr0cwiTgHzVSdU0X6wJtpaEvYxovoq12odGBbP8U',
-    'https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=800&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=800&auto=format&fit=crop&q=80',
-  ];
+  const { addToCart } = useCartStore();
+
+  const handleAddToCart = async(id) =>{
+    addToCart({ productid: id , color: selectedColor , size: selectedSize , quantity: quantity })
+  }
 
   // Interactive States
   const [selectedImage, setSelectedImage] = useState(0);
@@ -160,7 +158,7 @@ export default function ProductSection({ product }) {
             {/* Action Buttons (Add to Cart & Instant Checkout) */}
             <div className="space-y-3 pt-2">
               <div className="flex items-center gap-3">
-                <button className="flex-1 bg-indigo-700 hover:bg-[#2b1da7] text-white text-sm font-bold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-md shadow-indigo-100 cursor-pointer">
+                <button  onClick={() => handleAddToCart(product.id) } className="flex-1 bg-indigo-700 hover:bg-[#2b1da7] text-white text-sm font-bold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-md shadow-indigo-100 cursor-pointer">
                   <ShoppingBag size={18} />
                   <span>Add to Cart</span>
                 </button>
