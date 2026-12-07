@@ -1,4 +1,4 @@
-export function GlobalLoading({  label = 'Loading...' }) {
+export default function GlobalLoading({  label = 'Loading...' }) {
 
   return (
     <div className="flex h-screen  min-h-[280px] w-full flex-col items-center justify-center py-12">

@@ -11,8 +11,8 @@ import CheckoutPage from './pages/CheckoutPage';
 import { useAuthStore } from '../Store/useAuthStore';
 import { useEffect } from 'react';
 import { Toaster } from 'react-hot-toast';
-import { GlobalLoading } from './Components/Global/GlobalLoading';
-import { FastLoading } from './Components/Global/fastLoading';
+import  GlobalLoading  from './Components/Global/GlobalLoading';
+import FastLoading  from './Components/Global/FastLoading';
 import { useCartStore } from '../Store/useCartStore';
 
 
