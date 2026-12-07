@@ -29,7 +29,9 @@ export default function ProductGrid() {
       {/* Products Grid / List */}
       <div className={`grid gap-6 ${viewMode === 'grid' ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'}`}>
         {shopCatalogProducts.data.map((product) => (
-          <Link to={`/shop/${product.slug}`}><ProductCard key={product.id} product={product} /></Link>
+          <Link key={product.id} to={`/shop/${product.slug}`}>
+            <ProductCard product={product} />
+          </Link>
         ))}
       </div>
 
@@ -43,7 +45,7 @@ export default function ProductGrid() {
         <div className="flex items-center gap-1.5 pt-2">
           
           {Array.from({ length: Math.ceil( shopCatalogProducts.totalProducts / 6) }).map((_,idx) =>(
-            <button className={`w-9 h-9 rounded-lg border text-xs font-bold flex items-center justify-center ${
+            <button key={idx} className={`w-9 h-9 rounded-lg border text-xs font-bold flex items-center justify-center ${
                           currentPage === idx + 1
                             ? 'bg-[#3525cd] text-white border-[#3525cd]'
                             : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
