@@ -7,7 +7,8 @@ export default function ProductSection({ product }) {
   const { addToCart } = useCartStore();
 
   const handleAddToCart = async(id) =>{
-    addToCart({ productid: id , color: selectedColor , size: selectedSize , quantity: quantity })
+    console.log(id)
+    addToCart({ productId: id , color: selectedColor , size: selectedSize , quantity: quantity })
   }
 
   // Interactive States
@@ -87,7 +88,7 @@ export default function ProductSection({ product }) {
 
             {/* Price Display */}
             <div className="flex items-baseline gap-3">
-              <span className="text-4xl font-bold text-gray-900">${ Number(product.variants[0].price).toFixed(2)}</span>
+              <span className="text-4xl font-bold text-gray-900">${ Number(product.basePrice).toFixed(2)}</span>
               <span style={{ textDecoration: 'line-through' }} className="text-lg text-[#777587] line-through font-medium relative "></span>
             </div>
 

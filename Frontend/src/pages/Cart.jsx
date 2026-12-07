@@ -93,7 +93,7 @@ export default function Cart() {
   const total = subtotal + (shipping === 0 ? 0 : shipping) + tax;
 
   return (
-    <div className="bg-gray-50/80 min-h-screen py-6 px-4 sm:px-6 lg:px-8">
+    <div className="bg-gray-50/80 relative min-h-screen py-6 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
 
         

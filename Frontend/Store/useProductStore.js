@@ -11,12 +11,14 @@ export const useProductStore = create(( set , get ) => ({
     },
     homeAccessories:[],
     product:null,
+    isGettingProducts: false,
     isGettingProductDetails: false,
     similarProducts:[],
 
     
 
     getAllProducts: async() =>{
+        
         try{
             const res = await api.get('/product/getAllProducts');
             set({ products : res.data })
@@ -57,11 +59,15 @@ export const useProductStore = create(( set , get ) => ({
     }, 
     
     getProducts: async(queryString) =>{
+        set({ isGettingProducts: true });
         try{
             const res = await api.get(`/product/getProducts?${queryString}`)
-            set({ shopCatalogProducts: { ...get().shopCatalogProducts, data: res.data.products , totalProducts: res.data.totalProducts  } })
+            set({ shopCatalogProducts: { ...get().shopCatalogProducts, 
+                data: res.data.products , 
+                totalProducts: res.data.totalProducts , 
+                } , isGettingProducts: false })
         }catch(err){
-            set({ shopCatalogProducts : null })       
+            set({ shopCatalogProducts : null , isGettingProducts: false })       
         }
     }
 }))

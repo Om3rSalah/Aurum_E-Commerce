@@ -7,7 +7,6 @@ export const addToCart = async ( req , res ) =>{
         const user = req.user;
 
 
-
         // Getting a specifice variant
         const productVariant = await prisma.productVariant.findFirst({
             where:{
