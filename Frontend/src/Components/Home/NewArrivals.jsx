@@ -148,7 +148,7 @@ export default function NewArrivals({ products }) {
               <div className="flex items-center justify-between">
                 {/* Price Display */}
                 <div className="flex items-baseline gap-1">
-                  <span className="text-lg font-bold text-gray-900">${Number(product.variants[0].price).toFixed(2)}</span>
+                  <span className="text-lg font-bold text-gray-900">${Number(product.basePrice).toFixed(2)}</span>
               
                 </div>
 

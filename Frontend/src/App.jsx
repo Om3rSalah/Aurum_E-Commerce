@@ -12,34 +12,39 @@ import { useAuthStore } from '../Store/useAuthStore';
 import { useEffect } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { GlobalLoading } from './Components/Global/GlobalLoading';
+import { FastLoading } from './Components/Global/fastLoading';
+import { useCartStore } from '../Store/useCartStore';
 
 
 function App() {
     const { user ,  authCheck , isCheckingAuth } = useAuthStore();
+    const { isdeletingItem } = useCartStore();
 
     useEffect(()=>{
         authCheck();
     },[authCheck]);
   if( isCheckingAuth ) return <GlobalLoading/>
-  return (
+return (
+  <div className="relative min-h-screen">
+    {isdeletingItem && <FastLoading />}
     <Router>
-           <Toaster
-  position="top-center"
-  reverseOrder={false}
-/>
+      <Toaster position="top-center" reverseOrder={false} />
+
+
       <Routes>
-        <Route element={<HeaderAndFooter/>}>
-          <Route path="/" element={<Home/>}/>
-          <Route path="/shop/:slug" element={<ProductDetails/>}/>
-          <Route path="/create-account" element={ !user ? <SignUp/> : <Navigate to="/" />}/>
-          <Route path="/login" element={!user ? <Login/> : <Navigate to="/" />}/>
-          <Route path="/shop" element={<ShopCatalogPage/>}/>
-          <Route path="/cart" element={ user ? <Cart/> : <Navigate to="/" />}/>
-          <Route path="/checkout" element={<CheckoutPage/>}/>
+        <Route element={<HeaderAndFooter />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/shop/:slug" element={<ProductDetails />} />
+          <Route path="/create-account" element={!user ? <SignUp /> : <Navigate to="/" />} />
+          <Route path="/login" element={!user ? <Login /> : <Navigate to="/" />} />
+          <Route path="/shop" element={<ShopCatalogPage />} />
+          <Route path="/cart" element={user ? <Cart /> : <Navigate to="/" />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
         </Route>
       </Routes>
     </Router>
-  )
+  </div>
+);
 }
 
 export default App

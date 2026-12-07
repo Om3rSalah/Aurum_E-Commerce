@@ -9,6 +9,7 @@ export const useCartStore = create(( set , get ) => ({
     cartItems:[],
     isGettingItems: true,
     totalItems:null,
+    isdeletingItem:false,
 
 
     setCartItems:(value) => set({ cartItems : value }),
@@ -40,15 +41,17 @@ export const useCartStore = create(( set , get ) => ({
     }, 
 
     deleteItem: async(id)=>{
+        set({ isdeletingItem: true });
         try{
             const cartItems = get().cartItems;
             const res = await api.delete(`cart/delete-item/${id}`)
+            set({ isdeletingItem: false });
             toast.success(res.data.message);
             get().setCartItems(cartItems.filter(item => item.id !== id));
         }catch(err){
             toast.error('Failed to delete item from cart.')
             console.log(err)
-
+            set({ isdeletingItem: false });
         }
     },
 

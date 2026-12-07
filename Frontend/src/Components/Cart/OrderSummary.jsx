@@ -41,9 +41,7 @@ export default function OrderSummary({ subtotal, shipping, tax, total }) {
         <button className="w-full bg-[#3525cd] hover:bg-[#2a1cb2] text-white text-xs font-bold py-3.5 rounded-xl transition-all shadow-md shadow-indigo-100 cursor-pointer">
           Proceed to Checkout
         </button>
-        <button className="w-full bg-indigo-50 hover:bg-indigo-100 text-[#3525cd] text-xs font-bold py-3.5 rounded-xl transition-all cursor-pointer">
-          Instant Apple Pay
-        </button>
+        
       </div>
 
       {/* شعارات الأمان */}

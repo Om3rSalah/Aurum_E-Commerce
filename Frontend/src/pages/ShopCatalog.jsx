@@ -1,4 +1,4 @@
-import React from 'react';
+import React , {useRef} from 'react';
 import SearchHeader from '../Components/ShopCatalog/SearchHeader';
 import FilterSidebar from '../Components/ShopCatalog/FilterSidebar';
 import CatalogHeader from '../Components/ShopCatalog/CatalogHeader';
@@ -8,22 +8,26 @@ import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useProductFilterStore } from '../../Store/useProductFilterStore';
 import { useProductStore } from '../../Store/useProductStore';
+import ProductGridSkeleton from '../Components/ShopCatalog/ProductGridSkeleton';
 
 export default function ShopCatalogPage() {
    const [searchParams] = useSearchParams();
    const queryString = searchParams.toString();
-   const { getProducts , shopCatalogProducts } = useProductStore();
+   const { getProducts , shopCatalogProducts , isGettingProducts } = useProductStore();
+   const gridTopRef = useRef(null);
 
   const setFilters = useProductFilterStore(state => state.setFilters);
 
     useEffect(() => {
     getProducts(queryString);
   }, [queryString]);
+  console.log(isGettingProducts)
 
   useEffect(()=>{
-    window.scrollTo({
-      top:0
-    })
+    gridTopRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
   },[shopCatalogProducts]);
 
 
@@ -44,7 +48,7 @@ export default function ShopCatalogPage() {
     });
   }, [searchParams, setFilters]);
   return (
-    <div className="bg-gray-50/80 min-h-screen py-6 ">
+    <div className="bg-gray-50/80 relative min-h-screen py-6 ">
       <div className="max-w-7xl mx-auto space-y-6 px-4 sm:px-6 lg:px-8 ">
 
       {/* Breadcrumb Navigation & Filter Bar */}
@@ -62,7 +66,6 @@ export default function ShopCatalogPage() {
 
         <SearchHeader />
 
-        
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
           <div className="lg:col-span-3 lg:sticky lg:top-27">
@@ -71,8 +74,9 @@ export default function ShopCatalogPage() {
 
    
           <div className="lg:col-span-9">
+         <div ref={gridTopRef} className=" absolute top-25 " />
             <CatalogHeader />
-            <ProductGrid />
+            { isGettingProducts ? <ProductGridSkeleton /> : <ProductGrid /> }
           </div>
 
         </div>
