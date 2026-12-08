@@ -83,13 +83,13 @@ export default function Cart() {
 
   if(isGettingItems) return <CartPageSkeleton/>
 
-  // حساب المجاميع
+
       const subtotal = cartItems.reduce((total, item) => {
-    return total + Number(item.variant.price) * item.quantity;
+    return total + Number(item.variant.product.basePrice) * item.quantity;
 }, 0);
 
-  const shipping = subtotal >= 205 ? 0 : 15.01;
-  const tax = 15.20;
+  const shipping = subtotal >= 200 ? 0 : 15.01;
+  const tax = subtotal * 0.08;
   const total = subtotal + (shipping === 0 ? 0 : shipping) + tax;
 
   return (

@@ -59,11 +59,6 @@ export default function CheckoutPage() {
           {/* قسم ملخص الطلب وأزرار الإتمام (يأخذ 5 أعمدة) */}
           <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-20">
             <CheckoutOrderSummary 
-              items={checkoutItems}
-              subtotal={subtotal}
-              shipping={shipping}
-              tax={tax}
-              total={total}
             />
             {/* <CheckoutSupport /> */}
           </div>

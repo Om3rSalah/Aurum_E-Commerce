@@ -21,7 +21,7 @@ export default function ShopCatalogPage() {
     useEffect(() => {
     getProducts(queryString);
   }, [queryString]);
-  console.log(isGettingProducts)
+
 
   useEffect(()=>{
     gridTopRef.current?.scrollIntoView({

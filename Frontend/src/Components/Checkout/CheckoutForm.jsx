@@ -35,35 +35,7 @@ export default function CheckoutForm() {
         </div>
       </div>
 
-      {/* 1. Contact Information */}
-      <div className="bg-white rounded-xl border border-gray-100 p-6 sm:p-8  space-y-4">
-        <div className="flex justify-between items-center">
-          <h3 className="font-semibold text-gray-900 text-lg">1. Contact Information</h3>
-          <span className="text-xs text-gray-500">Already have an account? <a href="#login" className="text-[#3525cd] font-semibold underline">Log in</a></span>
-        </div>
-        <div className="space-y-4">
-          <div>
-            <label className="text-[11px] font-bold text-gray-700 block mb-1">Email address</label>
-            <input 
-              type="email" 
-              defaultValue="alexandra.vance@studio-nordic.com" 
-              className="w-full px-3.5 py-3 text-sm bg-indigo-50 border border-transparent rounded-md focus:bg-white focus:border-[#3525cd] outline-none transition-all" 
-            />
-          </div>
-          <div>
-            <label className="text-[11px] font-bold text-gray-700 block mb-1">Phone Number (for delivery updates)</label>
-            <input 
-              type="tel" 
-              defaultValue="+1 (555) 234-8901" 
-              className="w-full px-3.5 py-3 text-sm bg-indigo-50 border border-transparent rounded-md focus:bg-white focus:border-[#3525cd] outline-none transition-all" 
-            />
-          </div>
-          <label className="flex items-center gap-2 pt-1 cursor-pointer">
-            <input type="checkbox" defaultChecked className="rounded w-4 h-4 border-gray-300 text-[#3525cd] accent-[#3525cd]" />
-            <span className="text-xs text-gray-600">Keep me updated on exclusive offers & private sales</span>
-          </label>
-        </div>
-      </div>
+    
 
       {/* 2. Shipping Destination */}
       <div className="bg-white rounded-xl border border-gray-100 p-6 sm:p-8  space-y-4">

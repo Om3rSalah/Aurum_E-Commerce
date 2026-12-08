@@ -129,3 +129,47 @@ export const countCartItems = async ( req , res ) => {
         console.log(err)
     }
 }
+
+export const updateCartItemQuantity = async ( req , res ) => {
+    try{
+        const updatedItems = []
+        const data = req.body;
+
+
+        for( const  item of data ){
+            const itemUpdated = await prisma.cartItem.update({
+                where:{
+                    id: item.id
+                },
+                data:{
+                    quantity: item.quantity
+                },
+                include:{
+                variant:{
+                    include:{
+                        product:{
+                            include:{
+                                images:{
+                                    where:{
+                                        isPrimary:true
+                                    }
+                                }
+                                ,
+                                category:true
+                            }
+                        }
+                    }
+                }
+            }
+            })
+
+            updatedItems.push(itemUpdated);
+        }
+
+        res.status(200).json({ updatedItems : updatedItems , message:" Cart updated successfully " });
+
+    }catch(err){
+        console.log(err)
+        res.status(500).json({ message: " server error " })
+    }
+}
