@@ -32,13 +32,21 @@
 }
 
 /* 5. دعم المتصفحات الحديثة (Firefox) */
-* {
+*:not(.no-scrollbar) {
   scrollbar-width: thin;
   scrollbar-color: #777587 #f4f4f7;
 }
-
 * {
 box-sizing: border-box;
 text-decoration: none !important;
 font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+
+  &::-webkit-scrollbar {
+    display: none;             /* Chrome, Safari, Opera */
+  }
 }

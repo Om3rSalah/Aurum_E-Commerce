@@ -2,9 +2,17 @@ import React from 'react';
 import { BiSolidCheckShield } from "react-icons/bi";
 import { MdLock } from "react-icons/md";
 import { useCartStore } from '../../../Store/useCartStore';
+import { Link } from 'react-router-dom';
 
 export default function OrderSummary({ subtotal, shipping, tax, total }) {
-  const { totalItems } = useCartStore();
+  const { totalItems , updateCartItemQuantity , cartItems } = useCartStore();
+
+  const data = cartItems.map( item => ({ id: item.id , quantity: item.quantity }))
+
+
+  const handleUpdateCartItems = (data) =>{
+    updateCartItemQuantity(data);
+  }
   return (
     <div className="bg-white rounded-2xl border border-gray-100 p-6  space-y-6">
       <h3 className="font-bold text-gray-900 text-base  pb-3">
@@ -37,12 +45,12 @@ export default function OrderSummary({ subtotal, shipping, tax, total }) {
 
       </div>
       {/* أزرار الدفع */}
-      <div className="space-y-2 pt-2">
-        <button className="w-full bg-[#3525cd] hover:bg-[#2a1cb2] text-white text-xs font-bold py-3.5 rounded-xl transition-all shadow-md shadow-indigo-100 cursor-pointer">
+      <Link onClick={() => handleUpdateCartItems(data)} to="/checkout" className="space-y-2 pt-2">
+        <button  className="w-full bg-[#3525cd] hover:bg-[#2a1cb2] text-white text-xs font-bold py-3.5 rounded-xl transition-all shadow-md shadow-indigo-100 cursor-pointer">
           Proceed to Checkout
         </button>
         
-      </div>
+      </Link>
 
       {/* شعارات الأمان */}
       <div className="pt-2 text-center space-y-2">

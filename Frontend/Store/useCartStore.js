@@ -31,7 +31,6 @@ export const useCartStore = create(( set , get ) => ({
         try{
             const res = await api.get('cart/get-cart-items');
             set({ cartItems : res.data.cartItems , isGettingItems: false })
-            console.log(res.data)
 
         }catch(err){
             toast.error('Failed to add item to cart.')
@@ -59,9 +58,18 @@ export const useCartStore = create(( set , get ) => ({
         try{
             const res = await api.get('cart/count-cart-items');
             set({ totalItems : res.data.totalItems })
-            console.log(res.data)
         }catch(err){
             console.log(err)
+        }
+    }, 
+    updateCartItemQuantity: async(data) =>{
+        set({ isGettingItems: true });
+        try{
+            const res = await api.put('cart/update-cart-items',data);
+            set({ cartItems : res.data.updatedItems , isGettingItems: false })
+        }catch(err){
+            console.log(err)
+            set({ isGettingItems: false })
         }
     }
 }));
