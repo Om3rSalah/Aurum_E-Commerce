@@ -27,10 +27,10 @@ async function seedNewProducts() {
       rating: 4.80, // <-- التقييم المضاف
       isFeatured: true,
       images: [
-        { url: 'https://media.alshaya.com/adobe/assets/urn:aaid:aem:8dbff6f9-87e0-4b1c-b6a8-612cefcbf7b3/as/EID-3e96fe2879706433dfb4fad614056d6a10a96caa.jpg?preferwebp=true&width=1920&auto=webp', isPrimary: true },
-        { url: 'https://media.alshaya.com/adobe/assets/urn:aaid:aem:5563548d-7e1a-47da-8bc7-fafc8633f844/as/EID-ede1a1a3eab294905cb755bbb84756d8f3bb11c4.jpg?preferwebp=true&width=1920&auto=webp', isPrimary: false },
-        { url: 'https://media.alshaya.com/adobe/assets/urn:aaid:aem:db57e862-dd10-433e-82da-40c838f71fac/as/EID-92864701d253dd4a1f73b235937072a582b524df.jpg?preferwebp=true&width=1920&auto=webp', isPrimary: false },
-        { url: 'https://media.alshaya.com/adobe/assets/urn:aaid:aem:21ca47b2-a824-41ff-85ae-d5c22d0b88ee/as/EID-fe786398a447977b1c7c5e9fc76b714c1683a08b.jpg?preferwebp=true&width=1920&auto=webp', isPrimary: false },
+        { url: 'https://img-lcwaikiki.mncdn.com/mnpadding/1020/1360/ffffff/pim/productimages/20261/8410039/v2/l_20261-s62378z8-q6k-99-80-94-189_a.jpg', isPrimary: true },
+        { url: 'https://img-lcwaikiki.mncdn.com/mnpadding/1020/1360/ffffff/pim/productimages/20261/8410039/v2/l_20261-s62378z8-q6k-99-80-94-189_a1.jpg', isPrimary: false },
+        { url: 'https://img-lcwaikiki.mncdn.com/mnpadding/1200/1600/ffffff/pim/productimages/20261/8410039/v2/l_20261-s62378z8-q6k-99-80-94-189_a2.jpg', isPrimary: false },
+        { url: 'https://img-lcwaikiki.mncdn.com/mnpadding/1200/1600/ffffff/pim/productimages/20261/8410039/v2/l_20261-s62378z8-q6k-99-80-94-189_a3.jpg', isPrimary: false },
       ],
       variants: [
         { sku: 'OXF-WHT-S', size: 'S', color: 'White', colorHex: '#FFFFFF', stockQuantity: 10 },

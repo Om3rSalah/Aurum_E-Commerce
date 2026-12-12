@@ -117,4 +117,90 @@ export const logout = (_,res) => {
     res.status(200).json({message : "Logout successfully"})
 }
 
+export const updateUser = async (req , res) => {
+    try{
+        const { firstName , lastName , email , phone } = req.body; 
+        const user = req.user;
+
+
+        // Checking if email is exist 
+        if( email ) {
+            
+        const ExistingEmail = await prisma.user.findUnique({
+            where: { email: email }
+        });
+
+
+        // Make sure that email is unique
+        if(ExistingEmail  && ExistingEmail.id !== user.id ) return res.status(400).json({message : "Email is already exist"});
+
+        }
+
+
+        // Updating user 
+        const updatedUser = await prisma.user.update({
+            where:{
+                id: user.id
+            },
+
+            data:{
+            ...( firstName !== undefined && {  firstName: firstName.trim() } ),
+            ...( lastName !== undefined && {  lastName: lastName.trim() } ),
+            ...( email !== undefined && {  email: email.trim().toLowerCase() } ),
+            ...( phone !== undefined && {  phone: phone.trim() } )
+            }
+            , select:{
+                id:true,
+                firstName:true,
+                lastName:true,
+                email:true,
+                phone:true,
+            }
+        });
+
+
+        res.status(200).json(updatedUser);
+
+
+    }catch(err){
+        res.status(500).json({message: 'Server Error',err});
+        console.log(err);
+    }
+}
+
+export const updatePassword = async ( req , res ) => {
+    try{
+        const { currentPassword , newPassword } = req.body;
+        const user = req.user;
+
+
+        console.log(user.passwordHash);
+
+        // Checking if current password is correct 
+        const isPasswordCorrect = await bcrypt.compare(currentPassword , user.passwordHash);
+        if(!isPasswordCorrect) return res.status(400).json({ message:" Current password is not correct "});
+
+        
+        // Make incrypting the password 
+        const salt = await bcrypt.genSalt(10);
+        const hashPassword = await bcrypt.hash(newPassword,salt);
+
+
+        await prisma.user.update({
+            where:{
+                id:user.id
+            },
+            data:{
+                passwordHash:hashPassword
+            }
+        })
+
+        res.status(200).json({ message: "Password updated successfully" });
+
+    }catch(err){
+        res.status(500).json({message: 'Server Error',err});
+        console.log(err);
+    }
+}
+
 

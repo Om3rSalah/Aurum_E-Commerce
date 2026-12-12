@@ -59,7 +59,8 @@ export const useCartStore = create(( set , get ) => ({
             const res = await api.get('cart/count-cart-items');
             set({ totalItems : res.data.totalItems })
         }catch(err){
-            console.log(err)
+            console.log(err.response.data.message)
+            
         }
     }, 
     updateCartItemQuantity: async(data) =>{

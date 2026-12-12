@@ -30,7 +30,7 @@ export default function CartFreeShippingBar({ subtotal }) {
         </div>
         <div className="flex justify-between text-[10px] text-gray-400 font-semibold">
           <span>Standard Tier ($0)</span>
-         { subtotal >= 200 ?  <span className='text-indigo-600 font-semibold text-[12px]' > Free Express </span> :  <span className='text-indigo-600 font-semibold text-[12px]' >Free Express at $200.00 (Current: ${subtotal})</span>  }
+         { subtotal >= 200 ?  <span className='text-indigo-600 font-semibold text-[12px]' > Free Express </span> :  <span className='text-indigo-600 font-semibold text-[12px]' >Free Express at $200.00 (Current: ${subtotal.toFixed(2)})</span>  }
           <span>Next Day Courier</span>
         </div>
       </div>

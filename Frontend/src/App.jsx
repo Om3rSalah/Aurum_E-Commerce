@@ -14,10 +14,11 @@ import { Toaster } from 'react-hot-toast';
 import  GlobalLoading  from './Components/Global/GlobalLoading';
 import FastLoading  from './Components/Global/FastLoading';
 import { useCartStore } from '../Store/useCartStore';
+import SettingsPage from './pages/SettingsPage';
 
 
 function App() {
-    const { user ,  authCheck , isCheckingAuth } = useAuthStore();
+    const { user ,  authCheck , isCheckingAuth , updatingUserData } = useAuthStore();
     const { isdeletingItem } = useCartStore();
 
     useEffect(()=>{
@@ -26,7 +27,7 @@ function App() {
   if( isCheckingAuth ) return <GlobalLoading/>
 return (
   <div className="relative min-h-screen">
-    {isdeletingItem && <FastLoading />}
+    {isdeletingItem || updatingUserData ? <FastLoading /> : null}
     <Router>
       <Toaster position="top-center" reverseOrder={false} />
 
@@ -38,7 +39,8 @@ return (
           <Route path="/create-account" element={!user ? <SignUp /> : <Navigate to="/" />} />
           <Route path="/login" element={!user ? <Login /> : <Navigate to="/" />} />
           <Route path="/shop" element={<ShopCatalogPage />} />
-          <Route path="/cart" element={user ? <Cart /> : <Navigate to="/" />} />
+          <Route path="/cart" element={user ? <Cart /> : <Navigate to="/login" />} />
+          <Route path="/settings" element={ user ? <SettingsPage /> : <Navigate to="/login" />} />
           <Route path="/checkout" element={<CheckoutPage />} />
         </Route>
       </Routes>
