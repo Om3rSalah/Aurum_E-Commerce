@@ -1,5 +1,5 @@
 import React from 'react'
-import { useState } from 'react';
+import { useState , useEffect } from 'react';
 import { useNavigate , useSearchParams  } from 'react-router-dom';
 import { Link , NavLink } from 'react-router-dom';
 import './Header.css';
@@ -7,13 +7,15 @@ import { Search,  ShoppingBag } from 'lucide-react';
 import { FaRegUser } from "react-icons/fa";
 import { useAuthStore } from '../../../Store/useAuthStore';
 import { useCartStore } from '../../../Store/useCartStore';
+import AccountDropdown from './AccountDropdown';
 
 
 export default function Header() {
   const { user  } = useAuthStore();
   const { totalItems , getCountCartItems , addToCart , cartItems } = useCartStore();
+  const [ toggleDropDown , setToggleDropDown ] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     getCountCartItems();
   }, [addToCart , cartItems]);
 
@@ -80,17 +82,19 @@ const handleSearch = (e) => {
               </form>
 
             {/* Cart */}
-            <Link to={'/cart'} className="text-gray-700 cursor-pointer rounded-xl hover:text-indigo-700 transition-colors relative">
+            {user ? <Link to={'/cart'} className="text-gray-700 cursor-pointer rounded-xl hover:text-indigo-700 transition-colors relative">
               <ShoppingBag size={20} />
               <span className="absolute -top-1.5 -right-2 bg-indigo-700 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
                 {totalItems}
               </span>
-            </Link>
+            </Link> : null }
 
             {/* Profile Pic or sign in*/}
             { user ? (
-              <div className="w-9 h-9 rounded-full flex justify-center items-center overflow-hidden  hover:text-indigo-700 transition-colors cursor-pointer ">
+              <div  onClick={() => setToggleDropDown(!toggleDropDown)} className={`w-9 h-9 rounded-full flex justify-center items-center overflow-hidden  hover:text-indigo-700 transition-colors cursor-pointer 
+              ${ toggleDropDown ? 'text-indigo-700' : null  } `}>
               <FaRegUser size={20} />
+              { toggleDropDown ? <AccountDropdown /> : null }
             </div>
             ): (
               <div className='flex items-center justify-center font-semibold text-sm'>

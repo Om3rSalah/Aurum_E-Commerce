@@ -1,15 +1,32 @@
 import React, { useState } from 'react';
 import { Star, Heart, Truck, RotateCcw, ShieldCheck } from 'lucide-react';
 import { useCartStore } from '../../../Store/useCartStore';
+import { useAuthStore } from '../../../Store/useAuthStore';
 import { Link } from 'react-router-dom';
-
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-hot-toast';
+import { FaCartShopping } from "react-icons/fa6";
 export default function ProductInfo({ product }) {
+
   const { addToCart } = useCartStore();
   const [selectedColor, setSelectedColor] = useState(product.variants[0].color);
   const [selectedSize, setSelectedSize] = useState(product.variants[0].size);
   const [quantity, setQuantity] = useState(1);
 
+  const { user } = useAuthStore();
+  const navigate = useNavigate();
+
   const handleAddToCart = (id) => {
+    if (!user) {
+            toast((t) => (
+        <span>
+          <FaCartShopping size={16} className="inline-block  text-indigo-700 mr-2" />
+          Please <span className="font-bold text-indigo-700">login</span> to add items to your cart.
+        </span>
+      ));
+      navigate('/login');
+      return;
+    }
     addToCart({ 
       productId: id , color: selectedColor, size: selectedSize, quantity:quantity 
     })

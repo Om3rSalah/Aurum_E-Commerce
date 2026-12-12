@@ -28,7 +28,6 @@ export default function Cart() {
   },[])
 
 
-
   // داتا المنتجات في السلة
   // const [cartItems, setCartItems] = useState([
   //   {

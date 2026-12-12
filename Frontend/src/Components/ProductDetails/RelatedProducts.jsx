@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 
 export default function RelatedProducts() {
   const { similarProducts } = useProductStore();
-  if(similarProducts) console.log(similarProducts);
   
 
   return (
