@@ -88,7 +88,7 @@ export default function NewArrivals({ products }) {
   // ];
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+    <section id="new-arrivals" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
       
       {/* Header: Title, Subtitle, and View All Link */}
       <div className="flex items-end justify-between mb-8">
@@ -101,13 +101,7 @@ export default function NewArrivals({ products }) {
           </h2>
         </div>
 
-        <Link
-          to="/shop/new-arrivals"
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#3525cd] hover:text-[#2b1da7] transition-colors group"
-        >
-          <span>View All 128 Items</span>
-          <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-        </Link>
+        
       </div>
 
       {/* Product Cards Grid Layout */}

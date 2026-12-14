@@ -7,7 +7,8 @@ export const useAuthStore = create(( set , get ) => ({
     user:null,
 
     // errors 
-    errMessage:null,
+    LoginErrMessage:null,
+    SignUpErrMessage:null,
     passwordErrMessage:false,
 
     // loading state
@@ -35,7 +36,7 @@ export const useAuthStore = create(( set , get ) => ({
             const res = await api.post('/auth/login',data)
             set({ user: res.data })
         }catch(err){
-            set({ errMessage: err.response.data.message });
+            set({ LoginErrMessage: err.response.data.message });
         }
     },
 
@@ -44,7 +45,7 @@ export const useAuthStore = create(( set , get ) => ({
             const res = await api.post('/auth/signup',data)
             set({ user: res.data })
         }catch(err){
-            set({ errMessage: err.response.data.message });
+            set({ SignUpErrMessage: err.response.data.message });
         }
     }, 
     logout: async() => {
