@@ -6,6 +6,10 @@
    Custom Scrollbar for AURUM Design System
    ========================================== */
 
+html {
+  scroll-behavior: smooth; /* سلاسة في الانتقال بين الأقسام */
+}
+
 /* 1. للعرض والارتفاع بتاع الـ Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;  /* سمك الشريط الرأسي (رفيع وشيك) */

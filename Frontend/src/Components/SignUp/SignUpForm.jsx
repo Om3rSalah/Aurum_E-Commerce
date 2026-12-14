@@ -8,7 +8,7 @@ import { useAuthStore } from '../../../Store/useAuthStore';
 
 export default function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
-  const { signUp } = useAuthStore();
+  const { signUp ,SignUpErrMessage } = useAuthStore();
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -89,7 +89,13 @@ export default function SignUpForm() {
           OR REGISTER WITH YOUR EMAIL
         </span>
       </div>
-
+      
+      {SignUpErrMessage && (
+        <div className=" flex justify-center text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+          {SignUpErrMessage}
+        </div>
+      )
+      }
       {/* Form Controls */}
       <form onSubmit={handleSubmit} className="space-y-4">
         

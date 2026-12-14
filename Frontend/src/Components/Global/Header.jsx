@@ -55,10 +55,9 @@ const handleSearch = (e) => {
             <nav className="hidden md:flex items-center gap-6 text-base font-semibold text-gray-700">
               <NavLink to="/" className=" hover:text-indigo-700  transition-colors">Home</NavLink>
               <NavLink to="/shop" className="hover:text-indigo-700 transition-colors">Shop</NavLink>
-              <NavLink to="/collections" className="hover:text-indigo-700 transition-colors">Collections</NavLink>
-              <NavLink to="/women" className="hover:text-indigo-700 transition-colors">Women</NavLink>
-              <NavLink to="/men" className="hover:text-indigo-700 transition-colors">Men</NavLink>
-              <NavLink to="/sale" className="hover:text-indigo-700 transition-colors">Sale</NavLink>
+              <a href="#best-seller" className="hover:text-indigo-700 transition-colors cursor-pointer ">Best Seller</a>
+              <a href="#new-arrivals" className="hover:text-indigo-700 transition-colors">New Arrivals</a>
+              
             </nav>
           </div>
 
@@ -85,7 +84,7 @@ const handleSearch = (e) => {
             {user ? <Link to={'/cart'} className="text-gray-700 cursor-pointer rounded-xl hover:text-indigo-700 transition-colors relative">
               <ShoppingBag size={20} />
               <span className="absolute -top-1.5 -right-2 bg-indigo-700 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
-                {totalItems}
+                { totalItems !== null ? totalItems : 0 }
               </span>
             </Link> : null }
 

@@ -9,7 +9,7 @@ import { useEffect } from 'react';
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
-  const { login } = useAuthStore();
+  const { login , LoginErrMessage } = useAuthStore();
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -146,6 +146,12 @@ export default function Login() {
                 OR SIGN IN WITH YOUR EMAIL
               </span>
             </div>
+
+            {LoginErrMessage && (
+              <div className=" flex justify-center text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+                {LoginErrMessage}
+              </div>
+            )}
 
             {/* Form Controls */}
             <form onSubmit={handleSubmit} className="space-y-4">
