@@ -3,9 +3,9 @@
 A full-stack fashion e-commerce application built with **React**, **Node.js** and **PostgreSQL**. Browse products, filter and search the catalog, pick a size and color, and manage a shopping cart, all behind JWT-based authentication.
 
 <!-- TODO: add a live demo link and a link to the showcase video -->
-[Live Demo](#) · [Showcase Video](#)
+[Live Demo](#https://aurum-e-commerce.onrender.com/) · [Showcase Video](#)
 
-![AURUM home page](docs/screenshots/home.png)
+<img width="1901" height="1077" alt="Screenshot 2026-12-18 222419" src="https://github.com/user-attachments/assets/44d2b5ef-a54e-42f0-b8f7-41139010fcb6" />
 
 ## Features
 
