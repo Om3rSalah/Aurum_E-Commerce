@@ -47,20 +47,18 @@ aurum/
 
 | Method | Endpoint             | Description              | Auth |
 | ------ | -------------------- | ------------------------ | ---- |
-| POST   | `/api/auth/register` | Create an account        | No   |
+| POST   | `/api/auth/signup` | Create an account        | No   |
 | POST   | `/api/auth/login`    | Log in and receive a JWT | No   |
-| GET    | `/api/products`      | List and filter products | No   |
-| GET    | `/api/products/:id`  | Get product details      | No   |
-| GET    | `/api/cart`          | Get the current cart     | Yes  |
+| GET    | `/api/products/getProducts`      | List and filter products | No   |
+| GET    | `/api/products/getProductBySlug/:slug`  | Get product details      | No   |
+| GET    | `/api/cart/get-cart-items`          | Get the current cart     | Yes  |
 
-## Roadmap
 
-- [ ] Add your next planned features here
 
 ## Author
 
 **Omar Salah**, Full Stack Developer
 
-[LinkedIn](#) · [GitHub](#)
+[LinkedIn](www.linkedin.com/in/om3rsalah) 
 
 <!-- TODO: add your profile links -->
