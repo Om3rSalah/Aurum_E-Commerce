@@ -27,64 +27,6 @@ A full-stack fashion e-commerce application built with **React**, **Node.js** an
 | Auth     | JSON Web Tokens (JWT)        |
 
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18 or later
-- PostgreSQL 14 or later
-- npm
-
-### Installation
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/aurum.git
-cd aurum
-
-# 2. Install dependencies
-cd server && npm install
-cd ../client && npm install
-```
-
-<!-- TODO: adjust the folder names (server / client) to match your project -->
-
-### Environment variables
-
-Create a `.env` file in the server folder:
-
-```env
-PORT=5000
-DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/aurum
-JWT_SECRET=replace_with_a_long_random_string
-```
-
-<!-- TODO: add any other variables your project uses -->
-
-### Database setup
-
-```bash
-createdb aurum
-# TODO: add your migration / seed command, for example:
-# npm run migrate
-# npm run seed
-```
-
-### Run the app
-
-```bash
-# Start the backend
-cd server
-npm run dev
-
-# In a second terminal, start the frontend
-cd client
-npm run dev
-```
-
-The frontend runs on `http://localhost:5173` and the API on `http://localhost:5000` by default.
-
-<!-- TODO: confirm the ports and script names -->
 
 ## Project Structure
 
@@ -92,9 +34,9 @@ The frontend runs on `http://localhost:5173` and the API on `http://localhost:50
 
 ```
 aurum/
-├── client/          # React frontend
+├── Frontend/          # React frontend
 │   └── src/
-├── server/          # Node.js backend
+├── Backend/          # Node.js/Express.js backend
 │   └── src/
 └── README.md
 ```
