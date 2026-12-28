@@ -26,17 +26,6 @@ A full-stack fashion e-commerce application built with **React**, **Node.js** an
 | Database | PostgreSQL                   |
 | Auth     | JSON Web Tokens (JWT)        |
 
-## Screenshots
-
-<!-- TODO: replace with your final screenshots, saved in docs/screenshots/ -->
-
-| Catalog | Product page |
-| :-----: | :----------: |
-| ![Catalog](docs/screenshots/catalog.png) | ![Product page](docs/screenshots/product.png) |
-
-| Cart | Sign up |
-| :--: | :-----: |
-| ![Cart](docs/screenshots/cart.png) | ![Sign up](docs/screenshots/signup.png) |
 
 ## Getting Started
 
